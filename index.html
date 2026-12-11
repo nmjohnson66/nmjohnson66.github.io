@@ -1,0 +1,24 @@
+---
+layout: default
+title: Writing
+---
+<h1>Writing</h1>
+{% if site.posts.size > 0 %}
+<div id="search" hidden><label for="q">Search writing</label><input type="search" id="q" placeholder="Title, topic, or text" autocomplete="off"><p id="count" role="status"></p></div>
+<ul class="posts" id="posts">
+{% for post in site.posts %}
+<li data-search="{{ post.title | append: ' ' | append: post.tags | append: ' ' | append: post.content | strip_html | normalize_whitespace | escape }}">
+<a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+{% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+</li>
+{% endfor %}
+</ul>
+<script>
+const search=document.getElementById('search'), q=document.getElementById('q'), rows=[...document.querySelectorAll('#posts li')], count=document.getElementById('count');
+search.hidden=false;
+q.addEventListener('input',()=>{const words=q.value.toLowerCase().trim().split(/\s+/);let n=0;for(const row of rows){row.hidden=!words.every(w=>row.dataset.search.toLowerCase().includes(w));if(!row.hidden)n++;}count.textContent=q.value.trim()?n+' result'+(n===1?'':'s'):'';});
+</script>
+{% else %}
+<p class="meta">No posts yet.</p>
+{% endif %}
